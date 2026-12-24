@@ -1,0 +1,10 @@
+node_modules/
+dist/
+backend/data/
+backend/.venv/
+__pycache__/
+.pytest_cache/
+*.session
+*.session-journal
+.env
+*.log

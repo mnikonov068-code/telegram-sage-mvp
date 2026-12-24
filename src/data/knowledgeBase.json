@@ -1,0 +1,86 @@
+{
+  "sections": [
+    {
+      "id": "about",
+      "title": "Как работает мудрец",
+      "items": [
+        {
+          "id": "closed-channel",
+          "title": "Закрытый канал и userbot",
+          "content": "Канал закрытый, но аккаунт состоит в нём. Telethon читает посты через MTProto от вашего пользователя. Ограничение на скачивание в клиенте не мешает API-чтению.",
+          "tags": ["telegram", "userbot"],
+          "modules": ["ingest", "settings"]
+        },
+        {
+          "id": "rag",
+          "title": "RAG по цитатам",
+          "content": "Вопрос превращается в эмбеддинг, ищутся ближайшие чанки, LLM отвечает только по найденным фрагментам и ставит ссылку на пост или тайм-код.",
+          "tags": ["rag", "чат"],
+          "modules": ["chat", "index"]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Голос, видео и кружки",
+      "items": [
+        {
+          "id": "transcribe",
+          "title": "Транскрибация",
+          "content": "Голосовые, видео и кружки скачиваются userbot-ом и переводятся в текст через Whisper API или локальный Whisper. Тайм-коды сохраняются вместе с текстом.",
+          "tags": ["whisper", "медиа"],
+          "modules": ["transcribe"]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Поиск",
+      "items": [
+        {
+          "id": "hybrid",
+          "title": "Гибридный поиск",
+          "content": "Векторный поиск и лексический BM25 объединяются через RRF. Затем чанки переранжируются по пересечению с вопросом.",
+          "tags": ["поиск", "rrf"],
+          "modules": ["chat", "knowledge"]
+        }
+      ]
+    },
+    {
+      "id": "copywriting",
+      "title": "Копирайтинг ответов",
+      "items": [
+        { "id": "enter-dialog", "title": "Вход в диалог", "content": "Сразу обозначьте, что ответ собран по материалам канала.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "cognitive-relief", "title": "Снятие нагрузки", "content": "Короткие абзацы, без лишних терминов.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "write-about-him", "title": "Пиши о нём", "content": "Отвечайте на задачу пользователя, а не рассказывайте о системе.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "end-with-question", "title": "Конец — вопрос", "content": "Если уместно, завершите уточняющим вопросом.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "cognitive-freebie", "title": "Когнитивная халява", "content": "Дайте короткий вывод, затем цитаты.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "text-as-hypnosis", "title": "Гипнотическое письмо", "content": "Контекст → цитата → вывод.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "manipulation-for-good", "title": "Манипуляция в пользу", "content": "Помогайте найти ответ в канале, не выдумывайте факты.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "story-not-direct", "title": "История", "content": "Если в канале есть кейс, приведите его как историю.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "why-read", "title": "Зачем читать", "content": "В первой фразе скажите, какой ответ найден.", "tags": ["копирайтинг"], "modules": ["chat"] },
+        { "id": "fear-of-loss", "title": "Страх потери", "content": "Если в цитате есть предупреждение автора, сохраните его смысл.", "tags": ["копирайтинг"], "modules": ["chat"] }
+      ]
+    }
+  ],
+  "rules": {
+    "chunking": { "minChars": 500, "maxChars": 1000, "overlap": 120, "onePostOneChunkUnder": 1000 },
+    "search": { "topK": 8, "rrfK": 60, "lexicalWeight": 1, "vectorWeight": 1 },
+    "transcribe": { "language": "ru", "keepTimecodes": true },
+    "answer": { "citeRequired": true, "onlyFromChunks": true }
+  },
+  "copywriting": {
+    "rules": [
+      { "id": "enter-dialog", "title": "Вход в диалог", "description": "Сразу скажите, что ответ опирается на канал." },
+      { "id": "cognitive-relief", "title": "Снятие нагрузки", "description": "Пишите коротко и ясно." },
+      { "id": "write-about-him", "title": "Пиши о нём", "description": "Отвечайте на вопрос пользователя." },
+      { "id": "end-with-question", "title": "Конец — вопрос", "description": "Можно завершить уточнением." },
+      { "id": "cognitive-freebie", "title": "Когнитивная халява", "description": "Сначала вывод, потом доказательства." },
+      { "id": "text-as-hypnosis", "title": "Гипнотическое письмо", "description": "Ведите от вопроса к цитате." },
+      { "id": "manipulation-for-good", "title": "Манипуляция в пользу", "description": "Не добавляйте факты вне канала." },
+      { "id": "story-not-direct", "title": "История", "description": "Используйте кейсы из постов." },
+      { "id": "why-read", "title": "Зачем читать", "description": "Первая фраза отвечает на вопрос." },
+      { "id": "fear-of-loss", "title": "Страх потери", "description": "Сохраняйте предупреждения автора." }
+    ]
+  }
+}
